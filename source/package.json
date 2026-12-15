@@ -1,0 +1,70 @@
+{
+  "name": "kejian-workbench",
+  "productName": "课件作坊（v1.0.0）",
+  "version": "1.0.0",
+  "description": "课件作坊 · 交互式教学网页生成工具 · 桌面版",
+  "author": "姜鹤汐",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis --x64"
+  },
+  "build": {
+    "appId": "cn.kejian.workbench",
+    "productName": "课件作坊（v1.0.0）",
+    "copyright": "课件作坊",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "课件作坊（v1.0.0）-便携版.exe",
+      "requestExecutionLevel": "user"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "课件作坊（v1.0.0）",
+      "menuCategory": false,
+      "runAfterFinish": true,
+      "artifactName": "课件作坊（v1.0.0）-安装版.exe",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "puppeteer-core": "^26.1.0"
+  }
+}
